@@ -1,0 +1,25 @@
+enable
+configure terminal
+no ip domain lookup
+hostname ASW1
+
+! Configure VLANs
+vlan 10
+    name Management
+vlan 6
+    name Blackhole
+
+interface vlan 10
+    ip address 10.10.10.10 255.255.255.0
+    no shutdown
+
+! Configure access ports
+interface range g0/0,g0/2-3
+    switchport mode access
+    switchport access vlan 6
+interface g0/1
+    switchport mode access
+    switchport access vlan 10
+
+end
+write memory
