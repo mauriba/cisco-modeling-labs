@@ -8,6 +8,7 @@ vlan 10
     name Management
 vlan 6
     name Blackhole
+    shutdown
 
 interface vlan 10
     ip address 10.10.10.11 255.255.255.0
@@ -17,9 +18,11 @@ interface vlan 10
 interface range g0/0-1,g0/3
     switchport mode access
     switchport access vlan 6
+    shutdown
 interface g0/2
     switchport mode access
     switchport access vlan 10
+    no shutdown
 
 end
 write memory

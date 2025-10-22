@@ -12,6 +12,7 @@ vlan 6
     name Blackhole
 vlan 3
     name Native
+    shutdown
 
 interface vlan 20
     ip address 10.10.20.10 255.255.255.0
@@ -21,14 +22,18 @@ interface vlan 20
 interface range g0/0,g0/3
     switchport mode access
     switchport access vlan 6
+    shutdown
 interface g0/2
     switchport mode access
     switchport access vlan 10
+    no shutdown
+
 interface g0/1
     switchport trunk encapsulation dot1q
     switchport mode trunk
     switchport trunk allowed vlan 10,20
     switchport trunk native vlan 3
+    no shutdown
 
 end
 write memory

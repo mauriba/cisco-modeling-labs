@@ -10,6 +10,7 @@ vlan 20
     name ASW2<->ASW4
 vlan 6
     name Blackhole
+    shutdown
 vlan 3
     name Native
 
@@ -21,14 +22,17 @@ interface vlan 10
 interface range g0/0,g0/3
     switchport mode access
     switchport access vlan 6
+    shutdown
 interface g0/1
     switchport mode access
     switchport access vlan 20
+    no shutdown
 interface g0/2
     switchport trunk encapsulation dot1q
     switchport mode trunk
     switchport trunk allowed vlan 10,20
     switchport trunk native vlan 3
+    no shutdown
 
 end
 write memory
