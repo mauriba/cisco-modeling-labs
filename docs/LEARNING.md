@@ -57,3 +57,43 @@ a single logical link. It allows dynamic negotiation of the specific links for n
 A port can be configured as either *active* or *passive*:
 - active: the port initiates synchronization for the protocol - speaks regardless
 - passive: the port waits until it is spoken to
+
+## 01-05
+
+### Spanning-Tree
+The spanning tree protocol is a network protocol. Given a root bridge (switch), spanning
+tree calculates the quickest paths to that root bridge from all other bridges (switches).
+Links that do not belong to any quickest path are then deactivated.
+- disables loops within the switching network
+- allows redundant paths to exist within a network
+- path cost = sum of port cost along the path
+
+Risks:
+- creates a lot of network traffic, also allowing hackers to potentially analyze the network from it
+- different devices have slightly-different implementations, resulting in annoying bugs
+- only one link to the destination is enabled (designated), so there is no load balancing possible
+- relatively slow convergence time (-> time it takes after a topology change for the network to be stable)
+- Cisco often runs PVST+, resulting in one spanning tree per VLAN, which can add up quickly ...
+
+### Multiple Spanning Tree (MSTP)
+Successor of RSTP (Rapid STP).
+
+RSTP provides
+- a faster convergence time by introducing the "alternative port" and "backup port" for fast failover
+- point-to-point connections: faster transitioning for ports that are directly connected with other devices
+- edge ports: directly connect to end devices without any delay
+
+On top of that, MSTP allows
+- grouping of VLANs into Multiple Spanning Tree Instances (MSTIs), thereby improving scalability and efficiency
+- grouping of switches into MST regions
+
+MST regions: Switches only exchange STP-like information within their region. Among their neighbors, they find switches in their region if the following fields match
+- MST configuration name
+- MST configuration revision number
+- MST instance to VLAN mapping table
+
+### Bridge Protocol Data Units BPDUs
+- Bridge ID: priority and MAC address identifying the sending switch
+- Root Bridge ID: the unique identifier for the network's central or root bridge
+- Path cost: cost of the path to the root
+- Port ID: identifies the specific port involved in the network

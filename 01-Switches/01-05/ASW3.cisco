@@ -1,0 +1,42 @@
+enable
+configure terminal
+no ip domain lookup
+hostname ASW3
+
+! Configure VLANs
+vlan 10
+    name Management
+vlan 6
+    name Blackhole
+    shutdown
+
+interface vlan 10
+    ip address 10.10.10.12 255.255.255.0
+    no shutdown
+
+! Configure access ports
+interface range g0/0,g0/3
+    switchport mode access
+    switchport access vlan 6
+    shutdown
+interface range g0/1-2
+    switchport mode access
+    switchport access vlan 10
+    no shutdown
+
+! Configure spanning tree
+no spanning-tree backbonefast
+no spanning-tree uplinkfast
+spanning-tree mode mst
+spanning-tree mst configuration
+    name LAB
+    revision 1
+    instance 1 vlan 10
+    exit
+
+end
+write memory
+
+! View spanning tree configuration
+show spanning-tree root
+show spanning-tree summary
