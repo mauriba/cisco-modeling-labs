@@ -54,5 +54,6 @@ a single logical link. It allows dynamic negotiation of the specific links for n
 - automatic failover
 - dynamic configuration
 
-<!-- TODO: What does active/active, passive/active, passive/passive mean? -->
-
+A port can be configured as either *active* or *passive*:
+- active: the port initiates synchronization for the protocol - speaks regardless
+- passive: the port waits until it is spoken to
