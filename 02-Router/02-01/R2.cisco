@@ -1,0 +1,13 @@
+enable
+configure terminal
+no ip domain lookup
+hostname R2
+
+interface range g0/0-1,g0/3
+    shutdown
+interface g0/2
+    ip address 10.252.12.2 255.255.255.252
+    no shutdown
+
+end
+write memory

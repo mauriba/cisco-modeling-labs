@@ -91,9 +91,21 @@ MST regions: Switches only exchange STP-like information within their region. Am
 - MST configuration name
 - MST configuration revision number
 - MST instance to VLAN mapping table
+- MST is an open standard (portability)
 
 ### Bridge Protocol Data Units BPDUs
 - Bridge ID: priority and MAC address identifying the sending switch
 - Root Bridge ID: the unique identifier for the network's central or root bridge
 - Path cost: cost of the path to the root
 - Port ID: identifies the specific port involved in the network
+
+## 02-01
+
+### Layer 3
+The Network Layer, responsible for communication between networks.
+Usually uses IP addresses and routing to find out where a packet needs to go.
+
+### Routed ports
+Ports operating on Layer 3. They are assigned an IP address and subnet mask.
+Usually, a package is being routed through that port if the IP address is within the
+subnet of that routed port.
