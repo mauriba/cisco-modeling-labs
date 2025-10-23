@@ -109,3 +109,39 @@ Usually uses IP addresses and routing to find out where a packet needs to go.
 Ports operating on Layer 3. They are assigned an IP address and subnet mask.
 Usually, a package is being routed through that port if the IP address is within the
 subnet of that routed port.
+
+## 02-02
+
+### Subinterfaces / turnking on routers
+Routers are Layer 3 devices, usually routing between interfaces.
+However, trunk ports to a router may allow multiple VLANs from a switching network.
+
+Subinterfaces can be used to route between multiple VLANs arriving at the same physical interface.
+They work by stripping away the VLAN tag from the frame and then processing the packet as if
+it arrived at a physical interface.
+
+## 02-03
+
+### Routing Tables
+An internal database used by routers to decide where to send incoming packets
+depending on their destination IP address.
+
+A routing entry is called a route. It's essentially a tuple of a network cidr and the destination
+where to forward packets for that particular network (e.g. 10.10.10.0/255 -> 10.252.12.2)
+
+For every incoming packet, the router follows these steps:
+1. Extract the destination IP
+2. Look through the routing table for the most specific route
+3. Follow the route (either a next-hop IP or an outgoing interface)
+
+### Static Routing
+Static routes that have been manually added to the route table.
+
+### Loopback IP Address
+On network devices, you can set up loopback interfaces, virtual interfaces without a physical port.
+They represent a single host IP, hence using a /32 network mask.
+
+They can be used for
+- Management IPs (reachable from anywhere)
+- Router IDs (in dynamic routing protocols)
+- Test interfaces (for pings etc.)
