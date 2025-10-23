@@ -1,0 +1,45 @@
+enable
+configure terminal
+no ip domain lookup
+hostname ASW3
+
+! Configure VLANs
+vlan 10
+    name ASW1<->ASW3
+vlan 20
+    name ASW2<->ASW4
+vlan 3
+    name Native
+vlan 6
+    name Blackhole
+    shutdown
+
+interface vlan 10
+    ip address 10.10.10.11 255.255.255.0
+    no shutdown
+
+! Configure access ports
+interface range g0/0,g0/3
+    switchport mode access
+    switchport access vlan 6
+    shutdown
+interface range g0/1-2
+    switchport trunk encapsulation dot1q
+    switchport mode trunk
+    switchport trunk allowed vlan 10,20
+    switchport trunk native vlan 3
+    no shutdown
+
+! Configure spanning tree
+no spanning-tree backbonefast
+no spanning-tree uplinkfast
+spanning-tree mode mst
+spanning-tree mst configuration
+    name LAB
+    revision 1
+    instance 10 vlan 10
+    instance 20 vlan 20
+    exit
+
+end
+write memory

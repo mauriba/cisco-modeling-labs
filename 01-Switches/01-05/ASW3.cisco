@@ -39,4 +39,5 @@ write memory
 
 ! View spanning tree configuration
 show spanning-tree root
+show spanning-tree mst configuration
 show spanning-tree summary
