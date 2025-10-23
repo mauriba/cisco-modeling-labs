@@ -1,0 +1,23 @@
+enable
+configure terminal
+no ip domain lookup
+hostname R1
+
+interface range g0/0,g0/2-3
+    description "Unused"
+    shutdown
+interface g0/1
+    no shutdown
+interface g0/1.10
+    description "VLAN 10 g0/1"
+    encapsulation dot1Q 10
+    ip address 10.10.10.10 255.255.255.0
+    no shutdown
+interface g0/1.20
+    description "VLAN 20 g0/1"
+    encapsulation dot1Q 20
+    ip address 10.10.20.10 255.255.255.0
+    no shutdown
+
+end
+write memory
