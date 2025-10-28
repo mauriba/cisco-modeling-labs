@@ -211,3 +211,12 @@ The Hot Standby Router Protocol is a protocol developed by Cisco. It aims for hi
 by hiding their real IP addresses via a virtual IP that is shared among those routers. This way,
 multiple routers can handle the traffic to the same virtual IP address and take over in
 case of a failure.
+
+## 05-01
+
+### VRF
+Virtual Routing and Forwarding (VRF) is a virtualization technique for routers.
+Just like VLANs allow one physical switch to serve multiple logical switching networks,
+VRF allows one physical router to serve multiple logical routing networks. As such,
+interfaces and routes are assigned a VRF instance, allowing for logical network isolation
+and IP address usage between VRF instances.
