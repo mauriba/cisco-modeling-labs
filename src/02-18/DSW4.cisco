@@ -1,0 +1,66 @@
+enable
+configure terminal
+no ip domain lookup
+hostname DSW4
+
+ip routing
+
+! Configure VLANs
+vlan 10
+    name 20-10
+vlan 20
+    name 20-20
+vlan 3
+    name Native
+vlan 6
+    name Blackhole
+    shutdown
+
+! Configure routing
+router ospf 10
+    router-id 1.1.2.4
+    log-adjacency-changes detail
+
+
+! Configure access ports
+interface g0/1
+    switchport mode access
+    switchport access vlan 20
+    no shutdown
+interface g0/2
+    switchport mode access
+    switchport access vlan 10
+    no shutdown
+interface g0/0
+    description DSW3-DSW4
+    switchport trunk encapsulation dot1Q
+    switchport mode trunk
+    switchport trunk allowed vlan 10,20
+    switchport trunk native vlan 3
+    no shutdown
+interface g0/3
+    no switchport
+    ip address 10.252.204.1 255.255.255.252
+    ip ospf 10 area 0
+    no shutdown
+
+! Configure HSRP
+interface vlan 10
+    ip address 10.20.10.3 255.255.255.0
+    standby 10 ip 10.20.10.1
+    standby 10 priority 100
+    standby 10 preempt
+    standby 10 authentication md5 key-string LAB
+    ip ospf 10 area 20
+    no shutdown
+interface vlan 20
+    ip address 10.20.20.2 255.255.255.0
+    standby 20 ip 10.20.20.1
+    standby 20 priority 105
+    standby 20 preempt
+    standby 20 authentication md5 key-string LAB
+    ip ospf 10 area 20
+    no shutdown
+
+end
+write memory

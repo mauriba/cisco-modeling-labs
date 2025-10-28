@@ -16,11 +16,12 @@ vlan 6
     name Blackhole
     shutdown
 
+! Configure routing
+router ospf 10
+    router-id 1.1.2.1
+    log-adjacency-changes detail
+
 ! Configure access ports
-interface range g0/0,g0/3
-    switchport mode access
-    switchport access vlan 6
-    shutdown
 interface g0/1
     switchport mode access
     switchport access vlan 10
@@ -36,6 +37,11 @@ interface g0/0
     switchport trunk allowed vlan 10,20
     switchport trunk native vlan 3
     no shutdown
+interface g0/3
+    no switchport
+    ip address 10.252.101.1 255.255.255.252
+    ip ospf 10 area 0
+    no shutdown
 
 ! Configure HSRP
 interface vlan 10
@@ -44,6 +50,7 @@ interface vlan 10
     standby 10 priority 105
     standby 10 preempt
     standby 10 authentication md5 key-string LAB
+    ip ospf 10 area 10
     no shutdown
 interface vlan 20
     ip address 10.10.20.3 255.255.255.0
@@ -51,6 +58,7 @@ interface vlan 20
     standby 20 priority 100
     standby 20 preempt
     standby 20 authentication md5 key-string LAB
+    ip ospf 10 area 10
     no shutdown
 
 end

@@ -23,6 +23,10 @@ interface range g0/1-2
     switchport mode access
     switchport access vlan 10
     no shutdown
+interface g0/3
+    no switchport
+    ip address 10.252.101.1 255.255.255.252
+    no shutdown
 
 ip routing
 ip route 0.0.0.0 0.0.0.0 10.10.10.1
