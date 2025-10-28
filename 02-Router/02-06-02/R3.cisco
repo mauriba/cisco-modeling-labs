@@ -1,0 +1,43 @@
+enable
+configure terminal
+no ip domain lookup
+hostname R3
+
+! Configure interfaces
+interface range g0/2-3
+    description "Unused"
+    shutdown
+interface g0/1
+    description "Transfer R2R3 g0/1"
+    ip address 10.252.23.2 255.255.255.252
+    no shutdown
+
+! Mock site
+interface loopback0
+    description "Site 20"
+    ip address 10.10.20.10 255.255.255.0
+    no shutdown
+
+! Link-independent BGP
+interface loopback1
+    description "BGP Loopback"
+    ip address 10.254.23.1 255.255.255.255
+    no shutdown
+
+ip route 10.254.12.2 255.255.255.255 10.252.23.1
+
+exit
+
+! Configure routing
+router bgp 23
+    bgp log-neighbor-changes
+    bgp router-id 3.3.3.3
+    neighbor 10.254.12.2 remote-as 12
+    neighbor 10.254.12.2 password LAB
+    neighbor 10.254.12.2 ebgp-multihop 2
+    neighbor 10.254.12.2 update-source loopback1
+
+    network 10.10.20.0 mask 255.255.255.0
+
+end
+write memory

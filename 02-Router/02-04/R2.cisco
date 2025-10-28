@@ -1,0 +1,29 @@
+enable
+configure terminal
+no ip domain lookup
+hostname R2
+
+! Configure interfaces
+interface range g0/0,g0/3
+    description "Unused"
+    shutdown
+interface g0/2
+    description "Transfer R1R2 g0/2"
+    ip address 10.252.12.2 255.255.255.252
+    no shutdown
+interface g0/1
+    description "Transfer R2R3 g0/1"
+    ip address 10.252.23.1 255.255.255.252
+    no shutdown
+
+exit
+
+! Configure routing
+router ospf 1
+    router-id 2.2.2.2
+    log-adjacency-changes detail
+    network 10.252.12.0 0.0.0.3 area 0
+    network 10.252.23.0 0.0.0.3 area 0
+
+end
+write memory

@@ -1,0 +1,48 @@
+! See: https://www.cisco.com/c/de_de/support/docs/ip/border-gateway-protocol-bgp/13751-23.html
+enable
+configure terminal
+no ip domain lookup
+hostname R2
+
+! Configure interfaces
+interface range g0/0,g0/3
+    description "Unused"
+    shutdown
+interface g0/2
+    description "Transfer R1R2 g0/2"
+    ip address 10.252.12.2 255.255.255.252
+    no shutdown
+interface g0/1
+    description "Transfer R2R3 g0/1"
+    ip address 10.252.23.1 255.255.255.252
+    no shutdown
+
+! Link-independent BGP
+interface loopback1
+    description "BGP Loopback"
+    ip address 10.254.12.2 255.255.255.255
+    no shutdown
+
+exit
+
+ip route 10.254.12.1 255.255.255.255 10.252.12.1
+ip route 10.254.23.1 255.255.255.255 10.252.23.2
+
+! Configure routing
+router bgp 12
+    bgp log-neighbor-changes
+    bgp router-id 2.2.2.2
+
+    neighbor 10.254.12.1 remote-as 12
+    neighbor 10.254.12.1 password LAB
+    neighbor 10.254.12.1 next-hop-self
+    neighbor 10.254.12.1 update-source loopback1
+
+    neighbor 10.254.23.1 remote-as 23
+    neighbor 10.254.23.1 password LAB
+    neighbor 10.254.23.1 next-hop-self
+    neighbor 10.254.23.1 ebgp-multihop 2
+    neighbor 10.254.23.1 update-source loopback1
+
+end
+write memory

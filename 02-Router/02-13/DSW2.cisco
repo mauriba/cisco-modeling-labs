@@ -1,0 +1,31 @@
+enable
+configure terminal
+no ip domain lookup
+hostname DSW2
+
+ip routing
+
+! Configure VLANs
+vlan 6
+    name Blackhole
+    shutdown
+
+! Configure access ports
+interface range g0/0,g0/3
+    switchport mode access
+    switchport access vlan 6
+    shutdown
+interface g0/1
+    no switchport
+    ip address 10.252.23.1 255.255.255.252
+    no shutdown
+interface g0/2
+    no switchport
+    ip address 10.252.12.2 255.255.255.252
+    no shutdown
+
+ip route 10.10.10.0 255.255.255.0 10.252.12.1
+ip route 10.10.20.0 255.255.255.0 10.252.23.2
+
+end
+write memory

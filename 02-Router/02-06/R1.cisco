@@ -1,0 +1,32 @@
+enable
+configure terminal
+no ip domain lookup
+hostname R1
+
+! Configure interfaces
+interface range g0/2-3
+    description "Unused"
+    shutdown
+interface g0/1
+    description "Transfer R1R2 g0/1"
+    ip address 10.252.12.1 255.255.255.252
+    no shutdown
+
+! Mock site
+interface loopback0
+    description "Site 10"
+    ip address 10.10.10.10 255.255.255.0
+    no shutdown
+
+exit
+
+! Configure routing
+router bgp 12
+    bgp log-neighbor-changes
+    bgp router-id 1.1.1.1
+    neighbor 10.252.12.2 remote-as 12
+    neighbor 10.252.12.2 password LAB
+    network 10.10.10.0 mask 255.255.255.0
+
+end
+write memory

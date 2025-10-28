@@ -145,3 +145,69 @@ They can be used for
 - Management IPs (reachable from anywhere)
 - Router IDs (in dynamic routing protocols)
 - Test interfaces (for pings etc.)
+
+## 02-04
+
+### Dynamic routing
+Protocols exist that allow routers to exchange routing information
+with each other, therbeby dynamically computing route tables for the networks.
+
+### OSPF
+Open Shortest Path First is a dynamic routing protocol. Routers advertize their routes
+to their neoghbors using Link State Advertisements (LSAs). Different OSPF areas help
+mitigate the traffic, since in-area traffic is not being propagated to other areas.
+- efficiency (in-area LSAs)
+- stability (a change within a region does not affect other regions)
+- scalability (by adding new areas and connecting them wiht the core)
+
+## 02-06
+
+### AS
+An autonomous system is a network of networks usually maintained by the same party. Within the AS,
+routing between those networks happens via pre-defined routing protocols and configurations.
+
+These autonomous systems can then be connected to other autonomous systems (networks of
+networks not managed by us). Usually via the internet.
+
+### Internal and external BGP
+BGP (Border Gateway Protocol) is primariliy used as an external routing protocol (eBGP)
+to advertize routing information across autonomous systems. The autonomous system's number
+is attached to the advertizements for loop protection. Advertizement behavior can be further
+refined using policies.
+
+Nonetheless, BGP can also be used as an internal routing protocol (iBGP) within one
+autonomous system.
+
+### Prefix Lists
+A prefix list allows a router to filter networks via IP addresses.
+Networks can be permitted or denied.
+
+`ip prefix-list <name> seq <sequence> permit|deny <network>/<mask> [ge <x>] [le <y>]`
+
+### Route summarization
+If multiple consecutive routes have the same next-hop IP, they can be summarized into bigger
+routes: `aggregate-address 10.10.30.0 255.255.254.0 summary-only`
+
+## 02-07
+
+### Default gateways
+Devices can have a so-called default gateway configured. All packets those destination address
+does not match any of the device's routes, will be forwarded to the default gateway, usually
+a router connected to other networks or the internet.
+
+### Redundancy
+The concept of consciously adding separate copies of the same pieces into the architecture,
+for the sake of:
+- fast and reliable failover in case of an outage
+- scalability via traffic distribution
+
+Network redundancy can involve:
+- multiple links/paths/routes to the same destination
+- devices configured in the exact same way, being able to handle the work of the other in case of a failure
+
+### HSRP
+
+The Hot Standby Router Protocol is a protocol developed by Cisco. It aims for high-available routers
+by hiding their real IP addresses via a virtual IP that is shared among those routers. This way,
+multiple routers can handle the traffic to the same virtual IP address and take over in
+case of a failure.

@@ -1,0 +1,63 @@
+enable
+configure terminal
+no ip domain lookup
+hostname R1
+
+! Configure interfaces
+interface range g0/2-3
+    description "Unused"
+    shutdown
+interface g0/1
+    description "Transfer R1R2 g0/1"
+    ip address 10.252.12.1 255.255.255.252
+    no shutdown
+
+! Mock site
+interface loopback0
+    description "Site 10"
+    ip address 10.10.10.10 255.255.255.0
+    no shutdown
+interface loopback30
+    description "Site 30"
+    ip address 10.10.30.10 255.255.255.0
+    no shutdown
+interface loopback31
+    description "Site 31"
+    ip address 10.10.31.10 255.255.255.0
+    no shutdown
+interface loopback32
+    description "Site 32"
+    ip address 10.10.32.10 255.255.255.0
+    no shutdown
+interface loopback40
+    description "Site 40"
+    ip address 10.10.40.10 255.255.255.0
+    no shutdown
+
+! Link-independent BGP
+interface loopback1
+    description "BGP Loopback"
+    ip address 10.254.12.1 255.255.255.255
+    no shutdown
+
+exit
+
+ip route 10.254.12.2 255.255.255.255 10.252.12.2
+
+! Configure routing
+router bgp 12
+    bgp log-neighbor-changes
+    bgp router-id 1.1.1.1
+    neighbor 10.254.12.2 remote-as 12
+    neighbor 10.254.12.2 password LAB
+    neighbor 10.254.12.2 update-source loopback1
+
+    network 10.10.10.0 mask 255.255.255.0
+
+    network 10.10.30.0 mask 255.255.255.0
+    network 10.10.31.0 mask 255.255.255.0
+    network 10.10.32.0 mask 255.255.255.0
+    network 10.10.40.0 mask 255.255.255.0
+
+end
+write memory

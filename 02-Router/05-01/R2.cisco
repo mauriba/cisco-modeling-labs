@@ -1,0 +1,41 @@
+enable
+configure terminal
+no ip domain lookup
+hostname R2
+
+vrf definition A
+    address-family ipv4
+vrf definition B
+    address-family ipv4
+
+interface range g0/0,g0/3
+    description "Unused"
+    shutdown
+interface g0/1
+    description "ASW2"
+    vrf forwarding A
+    ip address 10.10.20.1 255.255.255.0
+    no shutdown
+interface g0/0
+    description "ASW4"
+    vrf forwarding B
+    ip address 10.10.20.1 255.255.255.0
+    no shutdown
+interface g0/2.10
+    description "to R1 A"
+    encapsulation dot1Q 10
+    vrf forwarding A
+    ip address 10.252.12.2 255.255.255.252
+    no shutdown
+interface g0/2.20
+    description "to R1 B"
+    encapsulation dot1Q 20
+    vrf forwarding B
+    ip address 10.252.12.2 255.255.255.252
+    no shutdown
+
+ip route vrf A 0.0.0.0 0.0.0.0 10.252.12.1
+ip route vrf B 0.0.0.0 0.0.0.0 10.252.12.1
+
+end
+write memory
