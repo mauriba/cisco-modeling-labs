@@ -22,10 +22,6 @@ interface loopback1
     description "BGP Loopback"
     ip address 10.254.12.2 255.255.255.255
     no shutdown
-interface loopback100
-    description "Site 192.168.100.0"
-    ip address 192.168.100.10 255.255.255.0
-    no shutdown
 
 exit
 

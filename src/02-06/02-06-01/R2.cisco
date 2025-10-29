@@ -41,6 +41,7 @@ router bgp 12
     neighbor 10.254.23.1 remote-as 23
     neighbor 10.254.23.1 password LAB
     neighbor 10.254.23.1 next-hop-self
+    ! TODO: Needed? If doesn't work without it, debug!
     neighbor 10.254.23.1 ebgp-multihop 2
     neighbor 10.254.23.1 update-source loopback1
 
